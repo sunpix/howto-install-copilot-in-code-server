@@ -2,7 +2,7 @@
 
 # Extract VS Code version from code-server
 get_vscode_version() {
-    code-server --version | sed -n 's/.*with Code \([0-9.]*\).*/\1/p'
+    code-server --version | sed -n 's/.*with Code \([0-9.]*\).*/\1/p' | head -n 1
 }
 
 # Get user-data-dir from running code-server process
