@@ -2,7 +2,7 @@
 
 # Extract VS Code version from code-server
 get_vscode_version() {
-    code-server --version | head -n1
+    code-server --version | sed -n 's/.*with Code \([0-9.]*\).*/\1/p' | head -n 1
 }
 
 # Get user-data-dir from running code-server process
@@ -16,7 +16,7 @@ get_user_data_dir() {
     fi
 
     if [ -n "$process_info" ]; then
-        echo "$process_info" | grep -o -- '--user-data-dir=[^ ]*' | sed 's/--user-data-dir=//'
+        echo "$process_info" | sed -n 's/.*--user-data-dir=\([^ ]*\).*/\1/p'
     fi
 }
 
